@@ -1,0 +1,358 @@
+:root {
+  --ef-blue-primary: #00488e;
+  --ef-blue-intersect: #003a70;
+  --ef-blue-medium: #0082cb;
+  --ef-turquoise: #00b388;
+  --ef-yellow: #fff200;
+  --ef-bg-page: #f4f6f9;
+  --ef-border: #e2e8f0;
+  --ef-gray-light: #d9d9d6;
+  --ef-gray-dark: #54565b;
+  --ef-white: #ffffff;
+}
+
+body {
+  font-family: 'Public Sans', Arial, sans-serif;
+  color: var(--ef-gray-dark);
+  background-color: var(--ef-bg-page);
+}
+
+.ef-btn-primary {
+  background-color: var(--ef-blue-primary);
+  color: var(--ef-white);
+  border: none;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.ef-btn-primary:hover {
+  background-color: var(--ef-blue-intersect);
+  color: var(--ef-white);
+}
+
+.ef-btn-outline {
+  background-color: var(--ef-white);
+  color: var(--ef-blue-primary);
+  border: 1.5px solid var(--ef-blue-primary);
+  font-weight: 700;
+}
+
+.ef-btn-outline:hover {
+  background-color: var(--ef-blue-primary);
+  color: var(--ef-white);
+}
+
+/* Grilla 2x2 Mapeo General de Planta */
+.ef-planta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .ef-planta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ef-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 58, 112, 0.05);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.ef-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ef-list-row-clickable {
+  cursor: pointer;
+}
+
+.ef-list-row-clickable:hover {
+  border-color: #0082cb;
+  background-color: #f0f7ff;
+}
+
+/* ==========================================================================
+   Login / Pantalla de Bienvenida (Mobile-First, sin tarjeta envolvente)
+   ========================================================================== */
+.ef-login-page {
+  min-height: 100dvh;
+  background-color: #ffffff;
+  font-family: 'Public Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.ef-login-header {
+  position: relative;
+  width: 100%;
+  height: 182px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ef-login-header-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+.ef-login-brand {
+  position: relative;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  margin-top: -1.15rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ef-login-brand img {
+  width: 190px !important;
+  max-width: 68vw;
+  height: auto;
+}
+
+.ef-login-main {
+  flex: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 1.25rem 1.35rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ef-login-title {
+  color: #003b73;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.35rem;
+}
+
+.ef-login-subtitle {
+  color: #54565b;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0 0 1.75rem;
+}
+
+.ef-login-form {
+  width: 100%;
+}
+
+.ef-login-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 1rem;
+  font-family: 'Public Sans', Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #002244;
+  text-align: center;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ef-login-input::placeholder {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.ef-login-input:focus {
+  background-color: #ffffff;
+  border-color: #003b73;
+  box-shadow: 0 0 0 3.5px rgba(0, 59, 115, 0.12);
+}
+
+.ef-login-submit {
+  width: 100%;
+  height: 52px;
+  margin-top: 0.85rem;
+  font-family: 'Public Sans', Arial, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff !important;
+  background-color: #003b73 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 59, 115, 0.2);
+  transition: background-color 0.2s ease, transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+.ef-login-submit:hover {
+  background-color: #002244 !important;
+  box-shadow: 0 8px 20px rgba(0, 34, 68, 0.26);
+}
+
+.ef-login-submit:active {
+  transform: translateY(1px);
+}
+
+.ef-login-demo-links {
+  margin-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.ef-login-demo-link {
+  background: none;
+  border: none;
+  padding: 0.25rem 0.35rem;
+  font-family: 'Public Sans', Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #003b73;
+  cursor: pointer;
+  border-radius: 4px;
+  text-decoration: none;
+  opacity: 0.82;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.ef-login-demo-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  background-color: #f1f5f9;
+}
+
+@media (max-height: 640px) {
+  .ef-login-header {
+    height: 146px;
+  }
+  .ef-login-brand {
+    margin-top: -0.9rem;
+  }
+  .ef-login-brand img {
+    width: 165px !important;
+  }
+  .ef-login-main {
+    padding-top: 0.9rem;
+    padding-bottom: 1.25rem;
+  }
+  .ef-login-subtitle {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .ef-login-header {
+    height: 228px;
+  }
+  .ef-login-brand {
+    margin-top: -1.4rem;
+  }
+  .ef-login-brand img {
+    width: 225px !important;
+  }
+  .ef-login-main {
+    max-width: 410px;
+    padding: 2rem 1.5rem 3.5rem;
+  }
+  .ef-login-title {
+    font-size: 1.7rem;
+  }
+  .ef-login-subtitle {
+    font-size: 0.98rem;
+    margin-bottom: 2rem;
+  }
+  .ef-login-input,
+  .ef-login-submit {
+    height: 54px;
+  }
+}
+
+/* Impresión limpia para Demo */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .modal,
+  button.no-print {
+    display: none !important;
+  }
+
+  .ef-print-root {
+    min-height: auto !important;
+    background-color: #ffffff !important;
+  }
+
+  .container.is-fluid {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .box,
+  .ef-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ef-planta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  .table-container,
+  div[style*='overflow'] {
+    overflow: visible !important;
+  }
+
+  .table th,
+  .table td {
+    position: static !important;
+    padding: 0.3rem 0.4rem !important;
+    font-size: 0.68rem !important;
+  }
+}

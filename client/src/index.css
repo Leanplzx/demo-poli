@@ -1,0 +1,26 @@
+html,
+body,
+button,
+input,
+select,
+textarea,
+.title,
+.subtitle,
+.table,
+.tag,
+.button {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+body {
+  font-weight: 400; /* Arial Regular */
+}
+
+h1,
+h2,
+h3,
+.title,
+strong,
+th {
+  font-weight: 700; /* Arial Bold */
+}

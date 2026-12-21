@@ -1,0 +1,16 @@
+{
+  "name": "matriz-polivalencia-eurofarma",
+  "version": "1.0.0",
+  "scripts": {
+    "seed": "node seed.js",
+    "server": "node server/index.js",
+    "client": "npm --prefix client run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  }
+}
